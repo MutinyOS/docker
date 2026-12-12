@@ -1,0 +1,3 @@
+# no build output here, artifacts stay in core/out and live/out
+vmlinuz
+initramfs.cpio.gz
