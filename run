@@ -1,0 +1,17 @@
+#!/bin/sh
+# build the image if needed and boot mutinyos in it
+set -e
+
+here=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$here/.." && pwd)
+img=mutiny
+
+[ -f "$top/core/out/vmlinuz" ] || { echo "no core/out/vmlinuz, build stage 1 first"; exit 1; }
+[ -f "$top/live/out/initramfs.cpio.gz" ] || { echo "no live/out/initramfs.cpio.gz, build stage 5 first"; exit 1; }
+
+docker image inspect "$img" >/dev/null 2>&1 || docker build -t "$img" "$here"
+
+exec docker run --rm -it \
+	-v "$top/core/out/vmlinuz:/mutiny/vmlinuz:ro" \
+	-v "$top/live/out/initramfs.cpio.gz:/mutiny/initramfs.cpio.gz:ro" \
+	"$img"
