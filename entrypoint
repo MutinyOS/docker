@@ -7,7 +7,7 @@ set -e
 [ -f "$MUTINY_DIR/vmlinuz" ] || { echo "no kernel at $MUTINY_DIR/vmlinuz, mount core/out there"; exit 1; }
 [ -f "$MUTINY_DIR/initramfs.cpio.gz" ] || { echo "no initramfs at $MUTINY_DIR/initramfs.cpio.gz, mount live/out there"; exit 1; }
 
-# no kvm in a container, tcg is fine for a kernel this small
+# no kvm in a container
 exec qemu-system-x86_64 \
 	-kernel "$MUTINY_DIR/vmlinuz" \
 	-initrd "$MUTINY_DIR/initramfs.cpio.gz" \
