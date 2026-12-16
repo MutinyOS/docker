@@ -6,8 +6,8 @@ here=$(cd "$(dirname "$0")" && pwd)
 top=$(cd "$here/.." && pwd)
 img=mutiny
 
-[ -f "$top/core/out/vmlinuz" ] || { echo "no core/out/vmlinuz, build stage 1 first"; exit 1; }
-[ -f "$top/live/out/initramfs.cpio.gz" ] || { echo "no live/out/initramfs.cpio.gz, build stage 5 first"; exit 1; }
+[ -f "$top/core/out/vmlinuz" ] || { echo "no core/out/vmlinuz, build core first"; exit 1; }
+[ -f "$top/live/out/initramfs.cpio.gz" ] || { echo "no live/out/initramfs.cpio.gz, build live first"; exit 1; }
 
 docker image inspect "$img" >/dev/null 2>&1 || docker build -t "$img" "$here"
 
